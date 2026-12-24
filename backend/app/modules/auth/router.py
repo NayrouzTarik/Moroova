@@ -5,6 +5,7 @@ import jwt
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from app.core.config import get_settings
 from app.core.exceptions import AppError
@@ -109,6 +110,12 @@ async def register(
         )
     )
     await db.flush()
+    reloaded = await db.execute(
+        select(User)
+        .options(selectinload(User.roles).selectinload(Role.permissions))
+        .where(User.id == user.id)
+    )
+    user = reloaded.scalar_one()
     return await _issue_tokens(user, request, db)
 
 
@@ -119,7 +126,9 @@ async def login(
     db: AsyncSession = Depends(get_db_session),
 ) -> TokenResponse:
     result = await db.execute(
-        select(User).where(User.email == payload.email.lower(), User.deleted_at.is_(None))
+        select(User)
+        .options(selectinload(User.roles).selectinload(Role.permissions))
+        .where(User.email == payload.email.lower(), User.deleted_at.is_(None))
     )
     user = result.scalar_one_or_none()
     if not user or not verify_password(payload.password, user.password_hash):

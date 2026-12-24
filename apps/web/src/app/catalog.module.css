@@ -1,0 +1,200 @@
+.page {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 3rem clamp(1.25rem, 4vw, 3rem) 4.5rem;
+}
+
+.header {
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--color-midnight);
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: var(--color-muted);
+  max-width: 60ch;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.input {
+  flex: 1 1 240px;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+}
+
+.filterBtn {
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-midnight);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filterBtnActive {
+  background: var(--color-midnight);
+  color: #ffffff;
+  border-color: var(--color-midnight);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.35rem;
+}
+
+.card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.media {
+  position: relative;
+  height: 200px;
+  padding: 1rem;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.mediaImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--ease-out);
+}
+
+.card:hover .mediaImg {
+  transform: scale(1.05);
+}
+
+.tag {
+  position: relative;
+  z-index: 2;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 20, 23, 0.68);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+}
+
+.body {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  color: var(--color-midnight);
+}
+
+.cardMeta {
+  font-size: 0.82rem;
+  color: var(--color-turquoise);
+  font-weight: 600;
+}
+
+.cardDesc {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.heroBanner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: clamp(4.5rem, 9vw, 6.5rem) clamp(1.5rem, 4vw, 3rem) 2.5rem;
+  color: #ffffff;
+  margin-bottom: 2.5rem;
+  background: var(--color-midnight);
+}
+
+.heroBannerImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.heroBannerScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 20, 23, 0.22) 0%, rgba(15, 20, 23, 0.84) 100%);
+  z-index: 1;
+}
+
+.heroBannerContent {
+  position: relative;
+  z-index: 2;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 860px) {
+  .detailGrid {
+    grid-template-columns: 1.5fr 1fr;
+  }
+}
+
+.box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.list {
+  padding-left: 1.2rem;
+  color: var(--color-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  justify-content: center;
+  padding: 0.75rem 1.35rem;
+  border-radius: var(--radius-md);
+  background: var(--color-terracotta);
+  color: #ffffff;
+  font-weight: 600;
+}

@@ -1,6 +1,7 @@
+from datetime import datetime, timezone
 from uuid import UUID
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -118,6 +119,28 @@ async def get_conversation(
         human_handoff_active=convo.human_handoff_active,
         created_at=convo.created_at,
     )
+
+
+@router.delete("/{conversation_id}", status_code=204)
+async def delete_conversation(
+    conversation_id: UUID,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db_session),
+) -> Response:
+    customer = await _get_or_create_customer(db, user)
+    res = await db.execute(
+        select(Conversation).where(
+            Conversation.id == conversation_id,
+            Conversation.customer_id == customer.id,
+            Conversation.deleted_at.is_(None),
+        )
+    )
+    convo = res.scalar_one_or_none()
+    if convo is None:
+        raise AppError("conversation_not_found", "Conversation not found.", status_code=404)
+    convo.deleted_at = datetime.now(timezone.utc)
+    await db.commit()
+    return Response(status_code=204)
 
 
 @router.post("/{conversation_id}/cancel")

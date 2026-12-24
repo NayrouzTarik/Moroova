@@ -1,19 +1,29 @@
 import type { Metadata } from "next";
+import { AdminAuthProvider } from "@/components/AdminAuthProvider";
+import { AdminShell } from "@/components/AdminShell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "MOROOVA Admin — Operations Dashboard",
-  description: "Internal administration, AI provider registry, voice monitoring, and booking operations.",
+  title: "MOROOVA Ops — Back Office Platform",
+  description: "Internal operations, AI provider registry, conversations, suppliers, and booking administration.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body>
+        <AdminAuthProvider>
+          <AdminShell>{children}</AdminShell>
+        </AdminAuthProvider>
+      </body>
     </html>
   );
 }

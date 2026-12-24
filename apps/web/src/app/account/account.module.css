@@ -1,0 +1,145 @@
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2.75rem clamp(1.25rem, 4vw, 3rem) 4rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 2rem;
+  border-radius: 24px;
+  background: linear-gradient(125deg, var(--color-midnight) 0%, #1b3d4e 100%);
+  color: #ffffff;
+  margin-bottom: 2rem;
+}
+
+.profileRow {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.avatar {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--color-terracotta), var(--color-gold));
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  line-height: 1.1;
+}
+
+.email {
+  font-size: 0.9rem;
+  color: rgba(250, 246, 239, 0.72);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 820px) {
+  .grid {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--color-midnight);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-midnight);
+}
+
+.input {
+  padding: 0.72rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-ivory);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-ivory);
+  color: var(--color-midnight);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chipActive {
+  background: var(--color-midnight);
+  border-color: var(--color-midnight);
+  color: #ffffff;
+}
+
+.saveBtn {
+  padding: 0.8rem 1.35rem;
+  border: none;
+  border-radius: 12px;
+  background: var(--color-terracotta);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ghostBtn {
+  padding: 0.65rem 1.1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(250, 246, 239, 0.28);
+  background: transparent;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.saved {
+  padding: 0.65rem 0.95rem;
+  border-radius: 10px;
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
