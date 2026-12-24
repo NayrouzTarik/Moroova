@@ -273,3 +273,44 @@ class FeatureFlag(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     key: Mapped[str] = mapped_column(String(120), unique=True, index=True, nullable=False)
     is_enabled: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     description: Mapped[str] = mapped_column(String(255), default="", nullable=False)
+
+
+# --- Phase 3: Memory, Itineraries & Human Handoff ---
+class MemoryEntry(Base, UUIDPrimaryKeyMixin, TimestampMixin):
+    __tablename__ = "memory_entries"
+
+    customer_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("customers.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    scope: Mapped[str] = mapped_column(String(32), nullable=False)  # conversation, trip, customer
+    key: Mapped[str] = mapped_column(String(120), nullable=False)
+    value_json: Mapped[dict] = mapped_column(JSONB, default=dict, nullable=False)
+    source: Mapped[str] = mapped_column(String(32), default="user_provided", nullable=False)  # user_provided, ai_inferred
+    confidence: Mapped[Decimal] = mapped_column(Numeric(3, 2), default=Decimal("1.00"), nullable=False)
+
+
+class Itinerary(Base, UUIDPrimaryKeyMixin, TimestampMixin):
+    __tablename__ = "itineraries"
+
+    trip_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("trips.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    days_json: Mapped[list] = mapped_column(JSONB, default=list, nullable=False)
+
+
+class HumanHandoff(Base, UUIDPrimaryKeyMixin, TimestampMixin):
+    __tablename__ = "human_handoffs"
+
+    customer_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("customers.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    conversation_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("conversations.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    channel: Mapped[str] = mapped_column(String(32), nullable=False)
+    reason: Mapped[str] = mapped_column(String(255), nullable=False)
+    summary: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    status: Mapped[str] = mapped_column(String(32), default="pending", index=True, nullable=False)
+    context_snapshot: Mapped[dict] = mapped_column(JSONB, default=dict, nullable=False)

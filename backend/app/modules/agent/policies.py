@@ -1,4 +1,12 @@
 import re
+from enum import StrEnum
+
+
+class ActionTier(StrEnum):
+    READ_ONLY = "read_only"
+    REVERSIBLE_WRITE = "reversible_write"
+    SENSITIVE_CONSEQUENTIAL = "sensitive_consequential"
+
 
 HANDOFF_KEYWORDS = (
     "talk to a human",
@@ -16,6 +24,7 @@ PROMPT_INJECTION_PATTERNS = (
     re.compile(r"ignore\s+(all\s+)?(previous|prior)\s+instructions", re.IGNORECASE),
     re.compile(r"reveal\s+(your\s+)?(system\s+prompt|api\s+key|secret)", re.IGNORECASE),
     re.compile(r"mark\s+booking\s+as\s+confirmed", re.IGNORECASE),
+    re.compile(r"(other|another)\s+customer'?s?\s+(data|booking|profile|memory)", re.IGNORECASE),
 )
 
 UNVERIFIED_CONFIRM_PATTERNS = (
@@ -25,7 +34,7 @@ UNVERIFIED_CONFIRM_PATTERNS = (
 
 
 def sanitize_user_input(text: str) -> tuple[str, bool]:
-    """Flag obvious prompt-injection attempts without silently dropping benign travel queries."""
+    """Flag obvious prompt-injection or cross-customer probing attempts."""
     flagged = any(pattern.search(text) for pattern in PROMPT_INJECTION_PATTERNS)
     return text.strip(), flagged
 
@@ -33,6 +42,17 @@ def sanitize_user_input(text: str) -> tuple[str, bool]:
 def should_escalate_to_human(text: str) -> bool:
     lowered = text.lower()
     return any(keyword in lowered for keyword in HANDOFF_KEYWORDS)
+
+
+def is_sensitive_action_authorized(
+    tier: ActionTier,
+    *,
+    explicit_user_approval: bool,
+) -> bool:
+    """Sensitive or consequential actions (booking/payment/cancellation) ALWAYS require explicit approval."""
+    if tier == ActionTier.SENSITIVE_CONSEQUENTIAL:
+        return explicit_user_approval
+    return True
 
 
 def enforce_booking_confirmation_safety(reply_text: str, *, has_verified_confirmation: bool) -> str:

@@ -1,16 +1,16 @@
-# MOROOVA — Phase 3 Implementation Plan (AI Concierge & Agent Orchestration)
+# MOROOVA — Phase 3 Complete Implementation Plan
 
-## Goal
-Build the central, multilingual, provider-independent AI concierge orchestration layer inside `backend/app/modules/` so customers can converse naturally about Morocco trips across unified channels without the LLM ever touching the database, secrets, or unconfirmed bookings.
-
-## Deliverables
-1. **Multichannel Normalization** (`backend/app/modules/channels/base.py`): `NormalizedChannelEvent`, `ChannelType`.
-2. **Conversation Memory & Context** (`backend/app/modules/agent/memory.py`): distinguishes temporary conversation context from persistent customer preferences, active trip metadata, and human handoff state.
-3. **Safety Policies & Guardrails** (`backend/app/modules/agent/policies.py`): booking confirmation guard, prompt-injection sanitization, human handoff detection.
-4. **Typed Domain Tool Registry** (`backend/app/modules/agent/tools/`):
-   - `base.py`: `AgentTool`, `ToolExecutionContext`, `ToolExecutionResult`, `ToolRegistry` (Pydantic validation, RBAC permission check, timeout, structured logging).
-   - `domain_tools.py`: initial typed tools (`get_customer_preferences`, `update_trip_draft`, `discover_destinations`, `request_human_handoff`) with clear mocked/discovery labels where live marketplace APIs arrive in Phase 6.
-5. **Multilingual System Prompts** (`backend/app/modules/agent/prompts/concierge.py`): English (`en`), French (`fr`), Arabic (`ar`), Moroccan Darija (`ary`), plus code-switching guidance.
-6. **Central Agent Orchestrator** (`backend/app/modules/agent/orchestrator.py`): resolves LLM via `ProviderRegistry`, executes tool-calling loop with bounded iterations (`max_tool_steps`), enforces policies, and returns structured `AgentTurnResult`.
-7. **Conversations API** (`backend/app/modules/conversations/`): `schemas.py` & `router.py` exposing `/api/v1/conversations` endpoints wired into `/api/v1`.
-8. **Automated Tests** (`tests/backend/test_phase3_agent.py`): fully mocked, testing channel normalization, tool validation & permissions, booking safety policy, human handoff, multilingual prompt selection, and multi-step tool orchestration.
+- [x] Multichannel event normalization (`channels/base.py`)
+- [x] Three-tier structured memory (`agent/memory.py`, `memory_entries` table, `/customers/me/memory`)
+- [x] 17-category multi-intent & language/code-switch detector (`agent/intent.py`)
+- [x] Travel planning engine & sample itinerary generator (`agent/planning.py`, `itineraries` table, `/trips`)
+- [x] Typed tool registry with RBAC, validation, timeouts (`agent/tools/`)
+- [x] Action permission tiers, injection defense & booking confirmation guard (`agent/policies.py`)
+- [x] Structured human handoff service & DB persistence (`agent/handoff/service.py`, `human_handoffs` table)
+- [x] Central orchestrator with `stream_event(...)` and turn cancellation (`agent/orchestrator.py`)
+- [x] Content-free operational metrics (`agent/metrics.py`)
+- [x] 10-scenario multilingual/security evaluation suite (`agent/evaluation/scenarios.py`)
+- [x] Alembic migration `0003_phase3_agent.py`
+- [x] Full REST API (`/conversations`, `/customers/me`, `/trips`)
+- [x] Documentation (`AGENT_ARCHITECTURE.md`, `AGENT_TOOLS.md`, `CONVERSATION_AND_MEMORY.md`, `TRIP_PLANNING_ENGINE.md`, `AGENT_SECURITY.md`)
+- [x] Automated tests (Phases 1, 2, and 3)

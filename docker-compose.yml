@@ -32,9 +32,10 @@ services:
       timeout: 5s
       retries: 5
 
-  # Local S3-compatible emulator for Cloudflare R2 in development
+  # Optional local S3-compatible emulator for Cloudflare R2 (use: docker compose --profile r2-local up)
   minio:
-    image: minio/minio:latest
+    profiles: ["r2-local"]
+    image: quay.io/minio/minio:latest
     restart: unless-stopped
     command: server /data --console-address ":9001"
     environment:
@@ -52,7 +53,8 @@ services:
       retries: 5
 
   minio-init:
-    image: minio/mc:latest
+    profiles: ["r2-local"]
+    image: quay.io/minio/mc:latest
     depends_on:
       minio:
         condition: service_healthy
@@ -78,7 +80,8 @@ services:
       REDIS_URL: redis://redis:6379/0
       CELERY_BROKER_URL: redis://redis:6379/1
       CELERY_RESULT_BACKEND: redis://redis:6379/2
-      R2_ENDPOINT_URL: http://minio:9000
+      STORAGE_BACKEND: local
+      STORAGE_LOCAL_PATH: /app/.local-storage
     ports:
       - "8000:8000"
     volumes:
@@ -87,8 +90,6 @@ services:
       postgres:
         condition: service_healthy
       redis:
-        condition: service_healthy
-      minio:
         condition: service_healthy
     command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
 

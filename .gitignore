@@ -26,6 +26,7 @@ out/
 .wrangler/
 coverage/
 *.tsbuildinfo
+next-env.d.ts
 
 # Go
 services/whatsapp-voice/bin/
